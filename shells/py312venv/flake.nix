@@ -1,5 +1,5 @@
 {
-  description = "Tango, Sardana & Spock";
+  description = "Basic python venv shell";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
@@ -24,7 +24,7 @@
       in
       {
         devShells.default = pkgs.mkShell rec {
-          name = "tango-spock";
+          name = "";
           venvDir = "./.venv";
 
           buildInputs =
