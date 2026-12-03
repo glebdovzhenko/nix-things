@@ -35,17 +35,20 @@
               --datadir=$PWD/${mariadb-data-dir} \
               --auth-root-authentication-method=normal \
               --character-set-server=latin1 \
-              --collation_server=latin1_swedish_ci
+              --collation_server=latin1_swedish_ci \
+              "$@"
             '')
             (pkgs.writeShellScriptBin "run-db" ''
               mariadbd \
               --datadir=$PWD/${mariadb-data-dir} \
               --pid-file=$PWD/${mariadb-data-dir}/mysql.pid \
-              --socket=$PWD/${mariadb-data-dir}/mysql.sock
+              --socket=$PWD/${mariadb-data-dir}/mysql.sock \
+              "$@"
             '')
             (pkgs.writeShellScriptBin "connect-db" ''
               mariadb \
-              --socket=$PWD/${mariadb-data-dir}/mysql.sock
+              --socket=$PWD/${mariadb-data-dir}/mysql.sock \
+              "$@"
             '')
           ];
           TANGO_ROOT = "${pkgs.tango-database}";
