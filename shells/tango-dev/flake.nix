@@ -25,8 +25,9 @@
         devShells.default = pkgs.mkShell rec {
           name = "tango-dev";
           mariadb-data-dir = ".mariadb_data";
+          venvDir = "./.venv";
 
-          buildInputs = with pkgs; [
+          buildInputs = (with pkgs; [
             mariadb
             tango-database
             jive
@@ -50,7 +51,23 @@
               --socket=$PWD/${mariadb-data-dir}/mysql.sock \
               "$@"
             '')
-          ];
+          ]) ++ (with pkgs.python314Packages; [
+            python
+            venvShellHook
+            numpy
+            ipython
+          ]);
+
+          postVenvCreation = ''
+            unset SOURCE_DATE_EPOCH
+            pip install --upgrade pip
+            pip install pytango==10.3.2 sardana==3.8.0 itango==0.3.0
+          '';
+          postShellHook = ''
+            # allow pip to install wheels
+            unset SOURCE_DATE_EPOCH
+          '';
+
           TANGO_ROOT = "${pkgs.tango-database}";
           TANGO_HOST = "127.0.0.1:10000";
         };
