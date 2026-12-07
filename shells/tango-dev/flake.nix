@@ -51,17 +51,27 @@
               --socket=$PWD/${mariadb-data-dir}/mysql.sock \
               "$@"
             '')
+            (pkgs.writeShellScriptBin "run-dbds" ''
+              Databaseds 2 -ORBendPoint giop:tcp:$TANGO_HOST "$@"
+            '')
           ]) ++ (with pkgs.python314Packages; [
-            python
-            venvShellHook
-            numpy
-            ipython
+              python
+              ipython
+              matplotlib
+              pyqt5
+              numpy
+              scipy
+              pandas
+            ]) ++ (with pkgs;[
+            python314Packages.venvShellHook
+            qt5.qttools.dev
+            zlib
           ]);
 
           postVenvCreation = ''
             unset SOURCE_DATE_EPOCH
             pip install --upgrade pip
-            pip install pytango==10.3.2 sardana==3.8.0 itango==0.3.0
+            pip install pytango sardana taurus itango pyqtgraph
           '';
           postShellHook = ''
             # allow pip to install wheels
@@ -70,6 +80,8 @@
 
           TANGO_ROOT = "${pkgs.tango-database}";
           TANGO_HOST = "127.0.0.1:10000";
+          QT_QPA_PLATFORM_PLUGIN_PATH = "${pkgs.qt5.qtbase.bin}/lib/qt-${pkgs.qt5.qtbase.version}/plugins";
+          LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.zlib}/lib";
         };
         devShell = self.devShells.${system}.default;
       }
