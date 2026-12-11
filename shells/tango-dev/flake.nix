@@ -2,7 +2,7 @@
   description = "Tango development shell";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/77099ba97546c23edd1d647f3bb62aaf425b9355";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -59,9 +59,9 @@
               ipython
               matplotlib
               pyqt5
-              numpy
-              scipy
-              pandas
+              numpy_1
+              #scipy
+              #pandas
             ]) ++ (with pkgs;[
             python314Packages.venvShellHook
             qt5.qttools.dev
@@ -71,7 +71,7 @@
           postVenvCreation = ''
             unset SOURCE_DATE_EPOCH
             pip install --upgrade pip
-            pip install pytango sardana taurus itango pyqtgraph
+            #pip install pytango sardana taurus itango pyqtgraph
           '';
           postShellHook = ''
             # allow pip to install wheels
